@@ -2,30 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>VICAZ TV - Creating Stories, Inspiring Generation</title>
+<title>VICAZ TV</title>
 
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
-header{background:#171717;padding:18px;text-align:center;border-bottom:2px solid #c99b35}
-header img{width:180px;max-width:80%;height:auto}
-header h1{color:#d6ad45;margin:8px 0}
-header p{color:#ddd;margin:5px}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px;background:#111}
-button{background:#c99b35;color:#111;border:0;padding:12px 17px;border-radius:6px;font-weight:bold;cursor:pointer}
-button:hover{background:#f0c75e}
+header{text-align:center;padding:20px;background:#171717;border-bottom:2px solid #c99b35}
+header img{width:180px;max-width:80%}
+h1,h2{color:#d6ad45}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;background:#111;padding:14px}
+button{background:#c99b35;color:#111;border:0;padding:12px 16px;border-radius:6px;font-weight:bold;cursor:pointer;margin:4px}
 section{padding:20px;max-width:850px;margin:auto}
-h2{color:#d6ad45}
-.card{background:#171717;padding:16px;margin:15px 0;border-radius:10px;border:1px solid #393939}
+.card{background:#171717;padding:16px;margin:15px 0;border-radius:10px;border:1px solid #444}
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
-input,select{width:100%;padding:13px;margin:7px 0 13px;background:#252525;color:white;border:1px solid #555;border-radius:5px}
+input,select{width:100%;padding:13px;margin:7px 0 14px;background:#252525;color:white;border:1px solid #555;border-radius:5px}
 label{display:block;color:#ddd}
-.small{font-size:13px;color:#bbb}
-.message{padding:10px;margin:10px 0;border-radius:5px;background:#252525;color:#f0c75e;overflow-wrap:anywhere}
+.message{padding:12px;background:#252525;color:#f0c75e;border-radius:5px;margin:10px 0;overflow-wrap:anywhere}
+.small{color:#bbb;font-size:13px}
 #admin{display:none}
-footer{text-align:center;padding:25px;background:#171717;color:#bbb;margin-top:30px}
+footer{text-align:center;padding:25px;background:#171717;color:#bbb}
 </style>
 </head>
 
@@ -33,8 +30,7 @@ footer{text-align:center;padding:25px;background:#171717;color:#bbb;margin-top:3
 
 <header>
 <img src="a_bold_glossy_cinematic_logo_banner_on_a_dark_bl.png"
-alt="VICAZ TV Logo"
-onerror="this.style.display='none'">
+alt="VICAZ TV Logo" onerror="this.style.display='none'">
 <h1>VICAZ TV</h1>
 <p>Creating Stories, Inspiring Generation</p>
 </header>
@@ -44,12 +40,12 @@ onerror="this.style.display='none'">
 <button onclick="goTo('movies')">MOVIES</button>
 <button onclick="goTo('account')">ACCOUNT</button>
 <button onclick="goTo('payments')">PAYMENT</button>
-<button onclick="goTo('admin')">ADMIN</button>
+<button onclick="openAdmin()">ADMIN</button>
 </nav>
 
 <section id="home">
 <h2>Welcome to VICAZ TV</h2>
-<p>Your home of Zambian entertainment. Watch our latest trailers and discover our stories.</p>
+<p>Your home of Zambian entertainment.</p>
 </section>
 
 <section id="movies">
@@ -57,26 +53,21 @@ onerror="this.style.display='none'">
 
 <div class="card">
 <h3>MY BROTHER MY ENEMY</h3>
-<iframe src="https://www.youtube.com/embed/iHILHci4nZ4"
-allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/iHILHci4nZ4" allowfullscreen></iframe>
 <p>Watch the trailer for free.</p>
 </div>
 
 <div class="card">
 <h3>MY EX WIFE 💔💘</h3>
-<iframe src="https://www.youtube.com/embed/nBR9CXEwDEE"
-allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/nBR9CXEwDEE" allowfullscreen></iframe>
 <p>Watch the trailer for free.</p>
 </div>
 
 <div class="card">
 <h3>ANGELA THE EVIL GIRL</h3>
-<iframe src="https://www.youtube.com/embed/LuPLWY9RSTA"
-allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/LuPLWY9RSTA" allowfullscreen></iframe>
 <p>Watch the trailer for free.</p>
 </div>
-
-<p class="small">More movies and trailers coming soon.</p>
 </section>
 
 <section id="account">
@@ -85,22 +76,18 @@ allowfullscreen></iframe>
 <div class="card">
 <h3>Create Account</h3>
 <label>Email address</label>
-<input id="registerEmail" type="email" placeholder="Enter your email">
-
+<input id="registerEmail" type="email" placeholder="Enter email">
 <label>Password (at least 6 characters)</label>
 <input id="registerPassword" type="password" placeholder="Create password">
-
 <button onclick="registerCustomer()">REGISTER</button>
 </div>
 
 <div class="card">
 <h3>Login</h3>
 <label>Email address</label>
-<input id="loginEmail" type="email" placeholder="Enter your email">
-
+<input id="loginEmail" type="email" placeholder="Enter email">
 <label>Password</label>
 <input id="loginPassword" type="password" placeholder="Enter password">
-
 <button onclick="loginCustomer()">LOGIN</button>
 <button onclick="logoutCustomer()">LOGOUT</button>
 </div>
@@ -112,19 +99,17 @@ allowfullscreen></iframe>
 <h2>Movie Payments</h2>
 
 <div class="card">
-<p><strong>K15</strong> per individual movie</p>
-<p><strong>K40</strong> monthly subscription (30 days) for eligible movies.</p>
-<p>Payment method: Airtel Money</p>
-<p>Payment number: <strong>0778603979</strong></p>
+<p>K15 per individual movie.</p>
+<p>K40 monthly subscription for 30 days, for eligible movies.</p>
+<p>Airtel Money: <strong>0778603979</strong></p>
 </div>
 
 <div class="card">
 <h3>Submit Payment Request</h3>
-
 <label>Movie title</label>
 <input id="movieTitle" placeholder="Enter movie title">
 
-<label>Choose payment</label>
+<label>Payment amount</label>
 <select id="paymentAmount">
 <option value="15">K15 - One movie</option>
 <option value="40">K40 - Monthly subscription</option>
@@ -134,13 +119,10 @@ allowfullscreen></iframe>
 <input id="paymentReference" placeholder="Enter transaction reference">
 
 <button onclick="submitPayment()">SUBMIT PAYMENT REQUEST</button>
-
-<div id="paymentMessage" class="message">
-Log in before submitting a payment request.
-</div>
+<div id="paymentMessage" class="message">Log in before requesting payment.</div>
 </div>
 
-<p class="small">Payments are checked manually by the administrator. A request does not mean payment has been approved or movie access unlocked.</p>
+<p class="small">Payments are manually checked. A request does not automatically unlock a movie.</p>
 </section>
 
 <section id="admin">
@@ -150,7 +132,7 @@ Log in before submitting a payment request.
 <div class="card">
 <h3>Registered Customers</h3>
 <p id="customerCount">Loading...</p>
-<button onclick="loadAdminDashboard()">REFRESH DASHBOARD</button>
+<button onclick="loadAdminDashboard()">REFRESH</button>
 </div>
 
 <div class="card">
@@ -164,7 +146,6 @@ Log in before submitting a payment request.
 <p>Creating Stories, Inspiring Generation.</p>
 </footer>
 
-<!-- Load Supabase BEFORE the website JavaScript -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -175,152 +156,124 @@ let db = null;
 let currentUser = null;
 let isAdmin = false;
 
-function showMessage(id, message){
-  document.getElementById(id).textContent = message;
+function message(id,text){
+  document.getElementById(id).textContent = text;
 }
 
 function goTo(id){
-  const section = document.getElementById(id);
-  if(section){
-    section.scrollIntoView({behavior:"smooth"});
-  }
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
 function startWebsite(){
   if(!window.supabase){
-    showMessage("authMessage",
-      "Connection library did not load. Check your internet connection and refresh the website.");
+    message("authMessage","Connection library did not load. Refresh the website.");
     return;
   }
 
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-  db.auth.getSession().then(async ({data, error})=>{
+  db.auth.getSession().then(async ({data,error})=>{
     if(error){
-      showMessage("authMessage", error.message);
+      message("authMessage",error.message);
       return;
     }
 
     currentUser = data.session ? data.session.user : null;
 
     if(currentUser){
-      showMessage("authMessage","Logged in as " + currentUser.email);
+      message("authMessage","Logged in as "+currentUser.email);
       await checkAdmin();
-    }else{
-      showMessage("authMessage","Please register or log in.");
     }
   });
 
-  db.auth.onAuthStateChange((_event, session)=>{
+  db.auth.onAuthStateChange((_event,session)=>{
     currentUser = session ? session.user : null;
-
     if(currentUser){
-      showMessage("authMessage","Logged in as " + currentUser.email);
+      message("authMessage","Logged in as "+currentUser.email);
     }else{
-      showMessage("authMessage","You are logged out.");
       isAdmin = false;
+      document.getElementById("admin").style.display="none";
+      message("authMessage","You are logged out.");
     }
   });
 }
 
 async function registerCustomer(){
-  if(!db){
-    showMessage("authMessage","Connection is not ready. Refresh the website.");
+  if(!db){message("authMessage","Connection is not ready. Refresh.");return;}
+
+  const email=document.getElementById("registerEmail").value.trim();
+  const password=document.getElementById("registerPassword").value;
+
+  if(!email || password.length<6){
+    message("authMessage","Enter a valid email and password of at least 6 characters.");
     return;
   }
 
-  const email = document.getElementById("registerEmail").value.trim();
-  const password = document.getElementById("registerPassword").value;
+  message("authMessage","Creating account...");
 
-  if(!email || !password){
-    showMessage("authMessage","Please enter your email and password.");
-    return;
-  }
+  const {data,error}=await db.auth.signUp({email,password});
 
-  if(password.length < 6){
-    showMessage("authMessage","Your password must have at least 6 characters.");
-    return;
-  }
-
-  showMessage("authMessage","Creating your account...");
-
-  const {data, error} = await db.auth.signUp({email,password});
-
-  if(error){
-    showMessage("authMessage","Registration failed: " + error.message);
-    return;
-  }
+  if(error){message("authMessage","Registration failed: "+error.message);return;}
 
   if(data.session){
-    currentUser = data.user;
-    showMessage("authMessage","Account created successfully. You are logged in.");
+    currentUser=data.user;
+    message("authMessage","Account created successfully. You are logged in.");
     await checkAdmin();
   }else{
-    showMessage("authMessage","Account created. Check your email for a confirmation link before logging in.");
+    message("authMessage","Account created. Check your email for a confirmation link.");
   }
 }
 
 async function loginCustomer(){
-  if(!db){
-    showMessage("authMessage","Connection is not ready. Refresh the website.");
-    return;
-  }
+  if(!db){message("authMessage","Connection is not ready. Refresh.");return;}
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
 
   if(!email || !password){
-    showMessage("authMessage","Please enter your email and password.");
+    message("authMessage","Enter your email and password.");
     return;
   }
 
-  showMessage("authMessage","Logging in...");
+  message("authMessage","Logging in...");
 
-  const {data,error} = await db.auth.signInWithPassword({email,password});
+  const {data,error}=await db.auth.signInWithPassword({email,password});
 
-  if(error){
-    showMessage("authMessage","Login failed: " + error.message);
-    return;
-  }
+  if(error){message("authMessage","Login failed: "+error.message);return;}
 
-  currentUser = data.user;
-  showMessage("authMessage","Welcome! You are logged in.");
+  currentUser=data.user;
+  message("authMessage","Welcome! You are logged in.");
   await checkAdmin();
 }
 
 async function logoutCustomer(){
-  if(!db) return;
-
-  const {error} = await db.auth.signOut();
-
-  if(error){
-    showMessage("authMessage",error.message);
-    return;
-  }
-
-  currentUser = null;
-  isAdmin = false;
-  showMessage("authMessage","You are logged out.");
+  if(!db)return;
+  const {error}=await db.auth.signOut();
+  if(error){message("authMessage",error.message);return;}
+  currentUser=null;
+  isAdmin=false;
+  document.getElementById("admin").style.display="none";
+  message("authMessage","You are logged out.");
 }
 
 async function submitPayment(){
   if(!db || !currentUser){
-    showMessage("paymentMessage","Please log in before submitting a payment request.");
+    message("paymentMessage","Please log in before submitting a payment request.");
     return;
   }
 
-  const movie = document.getElementById("movieTitle").value.trim();
-  const amount = Number(document.getElementById("paymentAmount").value);
-  const reference = document.getElementById("paymentReference").value.trim();
+  const movie=document.getElementById("movieTitle").value.trim();
+  const amount=Number(document.getElementById("paymentAmount").value);
+  const reference=document.getElementById("paymentReference").value.trim();
 
   if(!movie || !reference){
-    showMessage("paymentMessage","Please enter the movie title and transaction reference.");
+    message("paymentMessage","Enter the movie title and transaction reference.");
     return;
   }
 
-  showMessage("paymentMessage","Submitting your request...");
+  message("paymentMessage","Submitting request...");
 
-  const {error} = await db.from("payment_requests").insert({
+  const {error}=await db.from("payment_requests").insert({
     user_id:currentUser.id,
     movie_title:movie,
     amount:amount,
@@ -329,97 +282,101 @@ async function submitPayment(){
     payment_status:"pending"
   });
 
-  if(error){
-    showMessage("paymentMessage","Request failed: " + error.message);
-    return;
-  }
+  if(error){message("paymentMessage","Request failed: "+error.message);return;}
 
-  showMessage("paymentMessage","Your payment request has been submitted. The administrator will check your payment.");
-  document.getElementById("movieTitle").value = "";
-  document.getElementById("paymentReference").value = "";
+  message("paymentMessage","Your payment request has been submitted. The administrator will check your payment.");
+  document.getElementById("movieTitle").value="";
+  document.getElementById("paymentReference").value="";
 }
 
 async function checkAdmin(){
-  if(!db || !currentUser) return;
+  if(!db || !currentUser)return false;
 
-  const {data,error} = await db
-    .from("admin_users")
+  const {data,error}=await db.from("admin_users")
     .select("id")
     .eq("id",currentUser.id)
     .maybeSingle();
 
   if(error){
-    isAdmin = false;
-    showMessage("adminMessage","Admin check failed: " + error.message);
+    isAdmin=false;
+    message("adminMessage","Admin check failed: "+error.message);
+    return false;
+  }
+
+  isAdmin=!!data;
+  return isAdmin;
+}
+
+/* FIXED ADMIN BUTTON */
+async function openAdmin(){
+  if(!db){
+    message("authMessage","Connection is not ready. Refresh the website.");
+    goTo("account");
     return;
   }
 
-  isAdmin = !!data;
-
-  if(isAdmin){
-    document.getElementById("admin").style.display = "block";
-    await loadAdminDashboard();
+  if(!currentUser){
+    message("authMessage","Please log in with your administrator account first.");
+    goTo("account");
+    return;
   }
+
+  message("authMessage","Checking administrator access...");
+
+  const allowed=await checkAdmin();
+
+  if(!allowed){
+    alert("This account does not have administrator access.");
+    return;
+  }
+
+  document.getElementById("admin").style.display="block";
+  goTo("admin");
+  await loadAdminDashboard();
 }
 
 async function loadAdminDashboard(){
   if(!db || !currentUser || !isAdmin){
-    showMessage("adminMessage","Administrator access required.");
+    message("adminMessage","Administrator access required.");
     return;
   }
 
-  showMessage("adminMessage","Administrator access confirmed.");
+  message("adminMessage","Administrator access confirmed.");
 
-  const {count,error:countError} = await db
-    .from("profiles")
+  const {count,error:countError}=await db.from("profiles")
     .select("*",{count:"exact",head:true});
 
-  if(countError){
-    document.getElementById("customerCount").textContent =
-      "Could not load customers: " + countError.message;
-  }else{
-    document.getElementById("customerCount").textContent =
-      count === null ? "0" : count;
-  }
+  document.getElementById("customerCount").textContent =
+    countError ? "Could not load customers: "+countError.message : count;
 
-  const {data,error} = await db
-    .from("payment_requests")
+  const {data,error}=await db.from("payment_requests")
     .select("*")
     .order("created_at",{ascending:false});
 
-  const box = document.getElementById("paymentRequests");
-  box.innerHTML = "";
+  const box=document.getElementById("paymentRequests");
+  box.innerHTML="";
 
-  if(error){
-    box.textContent = "Could not load requests: " + error.message;
-    return;
-  }
-
-  if(!data || data.length === 0){
-    box.textContent = "No payment requests yet.";
-    return;
-  }
+  if(error){box.textContent="Could not load requests: "+error.message;return;}
+  if(!data || data.length===0){box.textContent="No payment requests yet.";return;}
 
   data.forEach(request=>{
-    const card = document.createElement("div");
-    card.className = "card";
+    const card=document.createElement("div");
+    card.className="card";
 
-    const details = document.createElement("p");
-    details.textContent =
-      "Movie: " + request.movie_title +
-      " | Amount: K" + request.amount +
-      " | Method: " + request.payment_method +
-      " | Reference: " + (request.payment_reference || "Not provided") +
-      " | Status: " + request.payment_status;
+    const details=document.createElement("p");
+    details.textContent=
+      "Movie: "+request.movie_title+
+      " | Amount: K"+request.amount+
+      " | Reference: "+(request.payment_reference||"Not provided")+
+      " | Status: "+request.payment_status;
 
-    const approve = document.createElement("button");
-    approve.textContent = "APPROVE";
-    approve.onclick = ()=>updatePayment(request.id,"approved");
+    const approve=document.createElement("button");
+    approve.textContent="APPROVE";
+    approve.onclick=()=>updatePayment(request.id,"approved");
 
-    const reject = document.createElement("button");
-    reject.textContent = "REJECT";
-    reject.style.marginLeft = "8px";
-    reject.onclick = ()=>updatePayment(request.id,"rejected");
+    const reject=document.createElement("button");
+    reject.textContent="REJECT";
+    reject.onclick=()=>updatePayment(request.id,"rejected");
 
     card.appendChild(details);
     card.appendChild(approve);
@@ -429,27 +386,27 @@ async function loadAdminDashboard(){
 }
 
 async function updatePayment(id,status){
-  if(!db || !isAdmin) return;
+  if(!db || !isAdmin)return;
 
-  const {error} = await db
-    .from("payment_requests")
+  const {error}=await db.from("payment_requests")
     .update({payment_status:status})
     .eq("id",id);
 
   if(error){
-    showMessage("adminMessage","Update failed: " + error.message);
+    message("adminMessage","Update failed: "+error.message);
     return;
   }
 
-  showMessage("adminMessage","Payment request marked " + status + ".");
+  message("adminMessage","Request marked "+status+".");
   await loadAdminDashboard();
 }
 
-window.registerCustomer = registerCustomer;
-window.loginCustomer = loginCustomer;
-window.logoutCustomer = logoutCustomer;
-window.submitPayment = submitPayment;
-window.loadAdminDashboard = loadAdminDashboard;
+window.registerCustomer=registerCustomer;
+window.loginCustomer=loginCustomer;
+window.logoutCustomer=logoutCustomer;
+window.submitPayment=submitPayment;
+window.openAdmin=openAdmin;
+window.loadAdminDashboard=loadAdminDashboard;
 
 startWebsite();
 </script>
