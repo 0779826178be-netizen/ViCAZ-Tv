@@ -2,434 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>VICAZ TV - Your Home of Entertainment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>VICAZ TV - Creating Stories, Inspiring Generation</title>
 
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:12px;background:#111}
-.logo{width:58px;height:58px;object-fit:contain}
-.brand h2{margin:0;color:#e50914}
-.brand p{color:#d6b46a;font-size:11px;margin:5px 0}
-nav{display:flex;gap:18px;overflow-x:auto;padding:15px;background:#111}
-nav a{color:white;text-decoration:none;white-space:nowrap;font-size:13px}
-.hero{padding:55px 20px;min-height:300px;background:linear-gradient(90deg,#080808,#08080888),url("https://i.ytimg.com/vi/iHILHci4nZ4/maxresdefault.jpg") center/cover}
-.hero h1{font-size:34px}
-.tagline{color:#d6b46a;font-weight:bold}
-section{padding:20px 15px}
-.section-title{border-left:4px solid #e50914;padding-left:10px}
-.box,.movie{background:#181818;border:1px solid #333;border-radius:9px;padding:16px;margin:15px 0}
-.btn{display:inline-block;background:#e50914;color:white;border:0;padding:13px 18px;border-radius:5px;margin:5px;cursor:pointer;font-weight:bold}
-.secondary{background:#333}
-input{display:block;width:100%;padding:13px;margin:10px 0;background:#292929;border:1px solid #555;color:white;border-radius:5px}
-.movie iframe{width:100%;aspect-ratio:16/9;border:0}
-.price{font-size:30px;color:#d6b46a;font-weight:bold}
-.small{font-size:13px;color:#bbb;line-height:1.5}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#171717;padding:18px;text-align:center;border-bottom:2px solid #c99b35}
+header img{width:180px;max-width:80%;height:auto}
+header h1{color:#d6ad45;margin:8px 0}
+header p{color:#ddd;margin:5px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px;background:#111}
+button{background:#c99b35;color:#111;border:0;padding:12px 17px;border-radius:6px;font-weight:bold;cursor:pointer}
+button:hover{background:#f0c75e}
+section{padding:20px;max-width:850px;margin:auto}
+h2{color:#d6ad45}
+.card{background:#171717;padding:16px;margin:15px 0;border-radius:10px;border:1px solid #393939}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+input,select{width:100%;padding:13px;margin:7px 0 13px;background:#252525;color:white;border:1px solid #555;border-radius:5px}
+label{display:block;color:#ddd}
+.small{font-size:13px;color:#bbb}
+.message{padding:10px;margin:10px 0;border-radius:5px;background:#252525;color:#f0c75e;overflow-wrap:anywhere}
 #admin{display:none}
-.status{padding:12px;background:#292929;margin:10px 0;border-radius:5px}
-footer{text-align:center;background:#111;padding:25px;color:#aaa}
-#authMessage{color:#d6b46a;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;background:#171717;color:#bbb;margin-top:30px}
 </style>
 </head>
 
 <body>
 
 <header>
-<img class="logo" src="a_bold_glossy_cinematic_logo_banner_on_a_dark_bl.png" alt="VICAZ TV Logo">
-<div class="brand">
-<h2>VICAZ TV</h2>
-<p>CREATING STORIES, INSPIRING GENERATION</p>
-</div>
+<img src="a_bold_glossy_cinematic_logo_banner_on_a_dark_bl.png"
+alt="VICAZ TV Logo"
+onerror="this.style.display='none'">
+<h1>VICAZ TV</h1>
+<p>Creating Stories, Inspiring Generation</p>
 </header>
 
 <nav>
-<a href="#home">HOME</a>
-<a href="#movies">MOVIES</a>
-<a href="#trailers">TRAILERS</a>
-<a href="#account">ACCOUNT</a>
-<a href="#subscription">PAYMENTS</a>
+<button onclick="goTo('home')">HOME</button>
+<button onclick="goTo('movies')">MOVIES</button>
+<button onclick="goTo('account')">ACCOUNT</button>
+<button onclick="goTo('payments')">PAYMENT</button>
+<button onclick="goTo('admin')">ADMIN</button>
 </nav>
 
-<div class="hero" id="home">
-<p class="tagline">VICAZ MOVIES ENTERTAINMENT PRESENTS</p>
-<h1>YOUR HOME OF ENTERTAINMENT</h1>
-<p>Discover exciting stories, movies, comedy and unforgettable entertainment.</p>
-<a class="btn" href="#movies">EXPLORE MOVIES</a>
-<a class="btn secondary" href="https://youtube.com/@vicazmoviesentertainmenttv" target="_blank">OUR YOUTUBE CHANNEL</a>
-</div>
-
-<section id="movies">
-<h2 class="section-title">Featured Movies</h2>
-<p>Watch our latest trailers. Full movie access requires payment approval.</p>
+<section id="home">
+<h2>Welcome to VICAZ TV</h2>
+<p>Your home of Zambian entertainment. Watch our latest trailers and discover our stories.</p>
 </section>
 
-<section id="trailers">
-<h2 class="section-title">Watch Movies & Trailers</h2>
+<section id="movies">
+<h2>Latest Movies & Trailers</h2>
 
-<div class="movie">
+<div class="card">
 <h3>MY BROTHER MY ENEMY</h3>
-<iframe src="https://www.youtube.com/embed/iHILHci4nZ4" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/iHILHci4nZ4"
+allowfullscreen></iframe>
+<p>Watch the trailer for free.</p>
 </div>
 
-<div class="movie">
-<h3>MY EX WIFE - OFFICIAL TRAILER</h3>
-<iframe src="https://www.youtube.com/embed/nBR9CXEwDEE" allowfullscreen></iframe>
+<div class="card">
+<h3>MY EX WIFE 💔💘</h3>
+<iframe src="https://www.youtube.com/embed/nBR9CXEwDEE"
+allowfullscreen></iframe>
+<p>Watch the trailer for free.</p>
 </div>
 
-<div class="movie">
+<div class="card">
 <h3>ANGELA THE EVIL GIRL</h3>
-<iframe src="https://www.youtube.com/embed/LuPLWY9RSTA" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/LuPLWY9RSTA"
+allowfullscreen></iframe>
+<p>Watch the trailer for free.</p>
 </div>
+
+<p class="small">More movies and trailers coming soon.</p>
 </section>
 
 <section id="account">
-<h2 class="section-title">Customer Account</h2>
+<h2>Customer Account</h2>
 
-<div class="box" id="authBox">
-<h3>Create an account</h3>
-<input id="signupEmail" type="email" placeholder="Your email address">
-<input id="signupPassword" type="password" placeholder="Create password">
-<button type="button" class="btn" onclick="registerCustomer()">REGISTER</button>
-
-<hr>
-
-<h3>Login</h3>
-<input id="loginEmail" type="email" placeholder="Your email address">
-<input id="loginPassword" type="password" placeholder="Your password">
-<button type="button" class="btn" onclick="loginCustomer()">LOGIN</button>
-
-<p id="authMessage">Enter your details to register or login.</p>
-</div>
-
-<div class="box" id="loggedBox" style="display:none">
-<h3>Welcome to VICAZ TV!</h3>
-<p id="customerEmail"></p>
-<button type="button" class="btn secondary" onclick="logoutCustomer()">LOGOUT</button>
-</div>
-</section>
-
-<section id="subscription">
-<h2 class="section-title">Choose Your Access</h2>
-
-<div class="box">
-<h3>Watch One Movie</h3>
-<div class="price">K15</div>
-<p>Request access to an individual movie.</p>
-<input id="movieTitle" placeholder="Enter movie title">
-<input id="movieReference" placeholder="Airtel Money transaction number">
-<button type="button" class="btn" onclick="requestPayment('movie')">REQUEST MOVIE ACCESS</button>
-</div>
-
-<div class="box">
-<h3>Monthly Subscription</h3>
-<div class="price">K40</div>
-<p>Request 30-day access to eligible movies.</p>
-<input id="subscriptionReference" placeholder="Airtel Money transaction number">
-<button type="button" class="btn" onclick="requestPayment('subscription')">REQUEST SUBSCRIPTION</button>
-</div>
-
-<div class="box">
-<h3>Airtel Money Payment</h3>
-<p>Send payment to:</p>
-<div class="price">0778603979</div>
-<p class="small">Your payment will be checked manually before approval.</p>
-</div>
-</section>
-
-<section id="admin">
-<h2 class="section-title">VICAZ TV Admin Dashboard</h2>
-
-<div class="box">
-<h3>Registered Customers</h3>
-<p id="customerCount">Loading...</p>
-</div>
-
-<div class="box">
-<h3>Payment Requests</h3>
-<div id="paymentList">Loading requests...</div>
-</div>
-</section>
-
-<section id="about">
-<h2 class="section-title">About VICAZ TV</h2>
-<p>VICAZ TV is your home of entertainment, bringing you movies, comedy, drama and creative productions.</p>
-<p class="tagline">Creating Stories, Inspiring Generation.</p>
-<a class="btn" href="https://youtube.com/@vicazmoviesentertainmenttv" target="_blank">SUBSCRIBE ON YOUTUBE</a>
-</section>
-
-<footer>
-<h2>VICAZ TV</h2>
-<p>Creating Stories, Inspiring Generation</p>
-<p>Powered by VICAZ Movies Entertainment</p>
-<p>WhatsApp: 0778603979</p>
-<p>© 2026 VICAZ TV. All rights reserved.</p>
-</footer>
-
-<script>
-const SUPABASE_URL = "https://baqdstusvqljjowibjby.supabase.co";
-const SUPABASE_KEY = "sb_publishable_OSvzQ6yRBj9VTBi2Sp909A_m_OQUAPY";
-
-let db = null;
-let currentUser = null;
-
-function showMessage(text){
-  document.getElementById("authMessage").textContent = text;
-}
-
-function getDatabase(){
-  if(db) return db;
-
-  if(!window.supabase || !window.supabase.createClient){
-    throw new Error("Connection library did not load. Check your internet connection and refresh the website.");
-  }
-
-  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  return db;
-}
-
-async function registerCustomer(){
-  showMessage("Connecting...");
-
-  try{
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
-
-    if(!email || password.length < 6){
-      throw new Error("Enter your email and a password of at least 6 characters.");
-    }
-
-    const {data,error} = await getDatabase().auth.signUp({email,password});
-
-    if(error) throw error;
-
-    if(data.session){
-      await loadAccount();
-      showMessage("Registration successful!");
-    }else{
-      showMessage("Registration submitted. Check your email for confirmation if required.");
-    }
-
-  }catch(error){
-    showMessage("Registration error: " + error.message);
-  }
-}
-
-async function loginCustomer(){
-  showMessage("Logging in...");
-
-  try{
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    if(!email || !password){
-      throw new Error("Please enter your email and password.");
-    }
-
-    const {data,error} = await getDatabase().auth.signInWithPassword({
-      email:email,
-      password:password
-    });
-
-    if(error) throw error;
-
-    currentUser = data.user;
-    await loadAccount();
-    showMessage("Login successful!");
-
-  }catch(error){
-    showMessage("Login error: " + error.message);
-  }
-}
-
-async function logoutCustomer(){
-  try{
-    const {error} = await getDatabase().auth.signOut();
-    if(error) throw error;
-
-    currentUser = null;
-    document.getElementById("loggedBox").style.display = "none";
-    document.getElementById("authBox").style.display = "block";
-    document.getElementById("admin").style.display = "none";
-    showMessage("You have logged out.");
-
-  }catch(error){
-    alert(error.message);
-  }
-}
-
-async function loadAccount(){
-  const {data,error} = await getDatabase().auth.getUser();
-  if(error) throw error;
-
-  currentUser = data.user;
-  if(!currentUser) return;
-
-  document.getElementById("authBox").style.display = "none";
-  document.getElementById("loggedBox").style.display = "block";
-  document.getElementById("customerEmail").textContent = currentUser.email;
-
-  await checkAdmin();
-}
-
-async function requestPayment(type){
-  try{
-    if(!currentUser){
-      alert("Please login first.");
-      location.hash = "account";
-      return;
-    }
-
-    let title,amount,reference;
-
-    if(type === "movie"){
-      title = document.getElementById("movieTitle").value.trim();
-      amount = 15;
-      reference = document.getElementById("movieReference").value.trim();
-
-      if(!title) throw new Error("Enter the movie title.");
-    }else{
-      title = "30-day monthly subscription";
-      amount = 40;
-      reference = document.getElementById("subscriptionReference").value.trim();
-    }
-
-    if(!reference) throw new Error("Enter your Airtel Money transaction number.");
-
-    const {error} = await getDatabase()
-      .from("payment_requests")
-      .insert({
-        user_id:currentUser.id,
-        movie_title:title,
-        amount:amount,
-        payment_method:"Airtel Money",
-        payment_reference:reference
-      });
-
-    if(error) throw error;
-
-    alert("Your payment request has been submitted. VICAZ TV will verify your payment.");
-
-  }catch(error){
-    alert("Payment request error: " + error.message);
-  }
-}
-
-async function checkAdmin(){
-  const {data,error} = await getDatabase()
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id",currentUser.id)
-    .maybeSingle();
-
-  if(error) return;
-
-  if(data){
-    document.getElementById("admin").style.display = "block";
-    await loadAdmin();
-  }
-}
-
-async function loadAdmin(){
-  const {count,error:countError} = await getDatabase()
-    .from("profiles")
-    .select("id",{count:"exact",head:true});
-
-  document.getElementById("customerCount").textContent =
-    countError ? countError.message : count;
-
-  const {data,error} = await getDatabase()
-    .from("payment_requests")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  const list = document.getElementById("paymentList");
-
-  if(error){
-    list.textContent = error.message;
-    return;
-  }
-
-  list.innerHTML = "";
-
-  if(!data || data.length === 0){
-    list.textContent = "No payment requests yet.";
-    return;
-  }
-
-  data.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "status";
-
-    const details = document.createElement("p");
-    details.textContent = item.movie_title + " | K" + item.amount +
-      " | Reference: " + (item.payment_reference || "None") +
-      " | Status: " + item.payment_status;
-
-    card.appendChild(details);
-
-    ["approved","rejected"].forEach(status => {
-      const button = document.createElement("button");
-      button.className = "btn";
-      button.textContent = status.toUpperCase();
-      button.onclick = () => updatePayment(item.id,status);
-      card.appendChild(button);
-    });
-
-    list.appendChild(card);
-  });
-}
-
-async function updatePayment(id,status){
-  if(!confirm("Change this payment to " + status + "?")) return;
-
-  const {error} = await getDatabase()
-    .from("payment_requests")
-    .update({payment_status:status})
-    .eq("id",id);
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
-  alert("Payment status updated.");
-  await loadAdmin();
-}
-
-async function startWebsite(){
-  try{
-    const {data:{session}} = await getDatabase().auth.getSession();
-
-    if(session){
-      await loadAccount();
-    }
-
-    getDatabase().auth.onAuthStateChange((event,session) => {
-      if(event === "SIGNED_OUT"){
-        currentUser = null;
-        document.getElementById("loggedBox").style.display = "none";
-        document.getElementById("authBox").style.display = "block";
-        document.getElementById("admin").style.display = "none";
-      }
-    });
-
-  }catch(error){
-    showMessage("Connection message: " + error.message);
-  }
-}
-
-window.registerCustomer = registerCustomer;
-window.loginCustomer = loginCustomer;
-window.logoutCustomer = logoutCustomer;
-window.requestPayment = requestPayment;
-
-startWebsite();
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-
-</body>
-</html>
+<div class="
