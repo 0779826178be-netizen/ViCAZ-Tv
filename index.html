@@ -82,4 +82,377 @@ allowfullscreen></iframe>
 <section id="account">
 <h2>Customer Account</h2>
 
-<div class="
+<div class="card">
+<h3>Create Account</h3>
+<label>Email address</label>
+<input id="registerEmail" type="email" placeholder="Enter your email">
+
+<label>Password (at least 6 characters)</label>
+<input id="registerPassword" type="password" placeholder="Create password">
+
+<button onclick="registerCustomer()">REGISTER</button>
+</div>
+
+<div class="card">
+<h3>Login</h3>
+<label>Email address</label>
+<input id="loginEmail" type="email" placeholder="Enter your email">
+
+<label>Password</label>
+<input id="loginPassword" type="password" placeholder="Enter password">
+
+<button onclick="loginCustomer()">LOGIN</button>
+<button onclick="logoutCustomer()">LOGOUT</button>
+</div>
+
+<div id="authMessage" class="message">Please register or log in.</div>
+</section>
+
+<section id="payments">
+<h2>Movie Payments</h2>
+
+<div class="card">
+<p><strong>K15</strong> per individual movie</p>
+<p><strong>K40</strong> monthly subscription (30 days) for eligible movies.</p>
+<p>Payment method: Airtel Money</p>
+<p>Payment number: <strong>0778603979</strong></p>
+</div>
+
+<div class="card">
+<h3>Submit Payment Request</h3>
+
+<label>Movie title</label>
+<input id="movieTitle" placeholder="Enter movie title">
+
+<label>Choose payment</label>
+<select id="paymentAmount">
+<option value="15">K15 - One movie</option>
+<option value="40">K40 - Monthly subscription</option>
+</select>
+
+<label>Airtel Money transaction reference</label>
+<input id="paymentReference" placeholder="Enter transaction reference">
+
+<button onclick="submitPayment()">SUBMIT PAYMENT REQUEST</button>
+
+<div id="paymentMessage" class="message">
+Log in before submitting a payment request.
+</div>
+</div>
+
+<p class="small">Payments are checked manually by the administrator. A request does not mean payment has been approved or movie access unlocked.</p>
+</section>
+
+<section id="admin">
+<h2>VICAZ TV Admin Dashboard</h2>
+<div id="adminMessage" class="message">Checking administrator access...</div>
+
+<div class="card">
+<h3>Registered Customers</h3>
+<p id="customerCount">Loading...</p>
+<button onclick="loadAdminDashboard()">REFRESH DASHBOARD</button>
+</div>
+
+<div class="card">
+<h3>Payment Requests</h3>
+<div id="paymentRequests">Loading...</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 VICAZ TV. All Rights Reserved.</p>
+<p>Creating Stories, Inspiring Generation.</p>
+</footer>
+
+<!-- Load Supabase BEFORE the website JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://baqdstusvqljjowibjby.supabase.co";
+const SUPABASE_KEY = "sb_publishable_OSvzQ6yRBj9VTBi2Sp909A_m_OQUAPY";
+
+let db = null;
+let currentUser = null;
+let isAdmin = false;
+
+function showMessage(id, message){
+  document.getElementById(id).textContent = message;
+}
+
+function goTo(id){
+  const section = document.getElementById(id);
+  if(section){
+    section.scrollIntoView({behavior:"smooth"});
+  }
+}
+
+function startWebsite(){
+  if(!window.supabase){
+    showMessage("authMessage",
+      "Connection library did not load. Check your internet connection and refresh the website.");
+    return;
+  }
+
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  db.auth.getSession().then(async ({data, error})=>{
+    if(error){
+      showMessage("authMessage", error.message);
+      return;
+    }
+
+    currentUser = data.session ? data.session.user : null;
+
+    if(currentUser){
+      showMessage("authMessage","Logged in as " + currentUser.email);
+      await checkAdmin();
+    }else{
+      showMessage("authMessage","Please register or log in.");
+    }
+  });
+
+  db.auth.onAuthStateChange((_event, session)=>{
+    currentUser = session ? session.user : null;
+
+    if(currentUser){
+      showMessage("authMessage","Logged in as " + currentUser.email);
+    }else{
+      showMessage("authMessage","You are logged out.");
+      isAdmin = false;
+    }
+  });
+}
+
+async function registerCustomer(){
+  if(!db){
+    showMessage("authMessage","Connection is not ready. Refresh the website.");
+    return;
+  }
+
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  if(!email || !password){
+    showMessage("authMessage","Please enter your email and password.");
+    return;
+  }
+
+  if(password.length < 6){
+    showMessage("authMessage","Your password must have at least 6 characters.");
+    return;
+  }
+
+  showMessage("authMessage","Creating your account...");
+
+  const {data, error} = await db.auth.signUp({email,password});
+
+  if(error){
+    showMessage("authMessage","Registration failed: " + error.message);
+    return;
+  }
+
+  if(data.session){
+    currentUser = data.user;
+    showMessage("authMessage","Account created successfully. You are logged in.");
+    await checkAdmin();
+  }else{
+    showMessage("authMessage","Account created. Check your email for a confirmation link before logging in.");
+  }
+}
+
+async function loginCustomer(){
+  if(!db){
+    showMessage("authMessage","Connection is not ready. Refresh the website.");
+    return;
+  }
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if(!email || !password){
+    showMessage("authMessage","Please enter your email and password.");
+    return;
+  }
+
+  showMessage("authMessage","Logging in...");
+
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    showMessage("authMessage","Login failed: " + error.message);
+    return;
+  }
+
+  currentUser = data.user;
+  showMessage("authMessage","Welcome! You are logged in.");
+  await checkAdmin();
+}
+
+async function logoutCustomer(){
+  if(!db) return;
+
+  const {error} = await db.auth.signOut();
+
+  if(error){
+    showMessage("authMessage",error.message);
+    return;
+  }
+
+  currentUser = null;
+  isAdmin = false;
+  showMessage("authMessage","You are logged out.");
+}
+
+async function submitPayment(){
+  if(!db || !currentUser){
+    showMessage("paymentMessage","Please log in before submitting a payment request.");
+    return;
+  }
+
+  const movie = document.getElementById("movieTitle").value.trim();
+  const amount = Number(document.getElementById("paymentAmount").value);
+  const reference = document.getElementById("paymentReference").value.trim();
+
+  if(!movie || !reference){
+    showMessage("paymentMessage","Please enter the movie title and transaction reference.");
+    return;
+  }
+
+  showMessage("paymentMessage","Submitting your request...");
+
+  const {error} = await db.from("payment_requests").insert({
+    user_id:currentUser.id,
+    movie_title:movie,
+    amount:amount,
+    payment_method:"Airtel Money",
+    payment_reference:reference,
+    payment_status:"pending"
+  });
+
+  if(error){
+    showMessage("paymentMessage","Request failed: " + error.message);
+    return;
+  }
+
+  showMessage("paymentMessage","Your payment request has been submitted. The administrator will check your payment.");
+  document.getElementById("movieTitle").value = "";
+  document.getElementById("paymentReference").value = "";
+}
+
+async function checkAdmin(){
+  if(!db || !currentUser) return;
+
+  const {data,error} = await db
+    .from("admin_users")
+    .select("id")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  if(error){
+    isAdmin = false;
+    showMessage("adminMessage","Admin check failed: " + error.message);
+    return;
+  }
+
+  isAdmin = !!data;
+
+  if(isAdmin){
+    document.getElementById("admin").style.display = "block";
+    await loadAdminDashboard();
+  }
+}
+
+async function loadAdminDashboard(){
+  if(!db || !currentUser || !isAdmin){
+    showMessage("adminMessage","Administrator access required.");
+    return;
+  }
+
+  showMessage("adminMessage","Administrator access confirmed.");
+
+  const {count,error:countError} = await db
+    .from("profiles")
+    .select("*",{count:"exact",head:true});
+
+  if(countError){
+    document.getElementById("customerCount").textContent =
+      "Could not load customers: " + countError.message;
+  }else{
+    document.getElementById("customerCount").textContent =
+      count === null ? "0" : count;
+  }
+
+  const {data,error} = await db
+    .from("payment_requests")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  const box = document.getElementById("paymentRequests");
+  box.innerHTML = "";
+
+  if(error){
+    box.textContent = "Could not load requests: " + error.message;
+    return;
+  }
+
+  if(!data || data.length === 0){
+    box.textContent = "No payment requests yet.";
+    return;
+  }
+
+  data.forEach(request=>{
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Movie: " + request.movie_title +
+      " | Amount: K" + request.amount +
+      " | Method: " + request.payment_method +
+      " | Reference: " + (request.payment_reference || "Not provided") +
+      " | Status: " + request.payment_status;
+
+    const approve = document.createElement("button");
+    approve.textContent = "APPROVE";
+    approve.onclick = ()=>updatePayment(request.id,"approved");
+
+    const reject = document.createElement("button");
+    reject.textContent = "REJECT";
+    reject.style.marginLeft = "8px";
+    reject.onclick = ()=>updatePayment(request.id,"rejected");
+
+    card.appendChild(details);
+    card.appendChild(approve);
+    card.appendChild(reject);
+    box.appendChild(card);
+  });
+}
+
+async function updatePayment(id,status){
+  if(!db || !isAdmin) return;
+
+  const {error} = await db
+    .from("payment_requests")
+    .update({payment_status:status})
+    .eq("id",id);
+
+  if(error){
+    showMessage("adminMessage","Update failed: " + error.message);
+    return;
+  }
+
+  showMessage("adminMessage","Payment request marked " + status + ".");
+  await loadAdminDashboard();
+}
+
+window.registerCustomer = registerCustomer;
+window.loginCustomer = loginCustomer;
+window.logoutCustomer = logoutCustomer;
+window.submitPayment = submitPayment;
+window.loadAdminDashboard = loadAdminDashboard;
+
+startWebsite();
+</script>
+
+</body>
+</html>
