@@ -4,35 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>VICAZ TV | Creating Stories, Inspiring Generation</title>
+<title>VICAZ TV</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{background:#151515;border-bottom:2px solid #c99b32;padding:14px;text-align:center}
-header img{width:min(220px,70%);max-height:100px;object-fit:contain}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:20px;background:#151515;border-bottom:2px solid #c99b32}
+header img{width:220px;max-width:80%;max-height:100px;object-fit:contain}
 h1,h2{color:#e5b94e}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
-button{background:#c99b32;color:#111;border:0;border-radius:7px;padding:11px 15px;font-weight:bold;cursor:pointer;margin:4px}
-button.secondary{background:#333;color:#fff}
-main{max-width:950px;margin:auto;padding:14px}
-.panel,.movie{background:#171717;border:1px solid #333;border-radius:10px;padding:15px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-input,select{width:100%;padding:12px;margin:7px 0 13px;border-radius:6px;border:1px solid #555;background:#101010;color:white}
-label{display:block;color:#ddd}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:15px;background:#111}
+button{background:#d6a832;color:#111;border:0;border-radius:8px;padding:13px 16px;font-weight:bold;cursor:pointer;margin:4px}
+main{max-width:950px;margin:auto;padding:15px}
+.panel,.movie{background:#171717;border:1px solid #444;border-radius:10px;padding:15px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
-.small{color:#bbb;font-size:13px}
+input,select{width:100%;padding:13px;margin:8px 0 15px;background:#101010;color:white;border:1px solid #555;border-radius:6px}
+label{display:block}
 .hidden{display:none!important}
-.status{padding:10px;background:#242424;border-radius:7px;margin:10px 0;white-space:pre-wrap}
-footer{text-align:center;color:#999;padding:25px}
+.status{padding:12px;background:#252525;border-radius:7px;margin:12px 0}
+.small{color:#bbb;font-size:13px}
+.price{color:#e5b94e;font-size:21px;font-weight:bold}
+.pay-cta{display:block;width:100%;max-width:430px;margin:20px auto;padding:18px;font-size:18px;background:#f0bd45;color:#111;border:2px solid white}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 
 <body>
 
 <header>
-<img src="a_bold_glossy_cinematic_logo_banner_on_a_dark_bl.png" alt="VICAZ TV logo" onerror="this.style.display='none'">
+<img src="a_bold_glossy_cinematic_logo_banner_on_a_dark_bl.png" alt="VICAZ TV Logo">
 <h1>VICAZ TV</h1>
 <p>Creating Stories, Inspiring Generation</p>
 </header>
@@ -48,39 +49,46 @@ footer{text-align:center;color:#999;padding:25px}
 
 <section id="home">
 <h2>Latest Trailers</h2>
-<p class="small">Watch trailers free. Full-movie access is arranged after payment is checked by the administrator.</p>
+<p class="small">Watch trailers free. Full movies require payment.</p>
 
 <div class="grid">
 
-<article class="movie">
+<div class="movie">
 <h3>MY BROTHER MY ENEMY</h3>
 <iframe src="https://www.youtube-nocookie.com/embed/iHILHci4nZ4" allowfullscreen></iframe>
-</article>
+</div>
 
-<article class="movie">
+<div class="movie">
 <h3>MY EX WIFE</h3>
 <iframe src="https://www.youtube-nocookie.com/embed/nBR9CXEwDEE" allowfullscreen></iframe>
-</article>
+</div>
 
-<article class="movie">
+<div class="movie">
 <h3>ANGELA THE EVIL GIRL</h3>
 <iframe src="https://www.youtube-nocookie.com/embed/LuPLWY9RSTA" allowfullscreen></iframe>
-</article>
+</div>
 
 </div>
 
-<h2>Movie Access</h2>
-<div class="panel">
-<p><b>K15</b> — One movie</p>
-<p><b>K40</b> — 30-day monthly subscription for eligible movies</p>
-<p>Pay using Airtel Money: <b>0778603979</b>.</p>
-<p>Submit your transaction reference in the Payment Request section. The administrator must verify payment and contact you.</p>
+<div class="panel" style="text-align:center">
+<h2>Movie Access & Payment</h2>
+
+<p class="price">K15 — One Movie</p>
+<p class="price">K40 — Monthly Subscription (30 Days)</p>
+
+<p>Airtel Money: <b>0778603979</b></p>
+
+<p>Pay and submit your transaction reference for verification.</p>
+
+<button class="pay-cta" onclick="show('payments')">
+MAKE PAYMENT / REQUEST MOVIE ACCESS
+</button>
 </div>
 </section>
 
 <section id="account" class="hidden">
 <div class="panel">
-<h2>Register / Log in</h2>
+<h2>Account Login</h2>
 
 <label>Email</label>
 <input id="email" type="email" placeholder="Your email">
@@ -90,51 +98,53 @@ footer{text-align:center;color:#999;padding:25px}
 
 <button onclick="register()">CREATE ACCOUNT</button>
 <button onclick="login()">LOG IN</button>
-<button class="secondary" onclick="forgot()">FORGOT PASSWORD?</button>
-<button class="secondary" onclick="logout()">LOG OUT</button>
+<button onclick="forgot()">FORGOT PASSWORD?</button>
+<button onclick="logout()">LOG OUT</button>
 
 <div id="accountMsg" class="status">You are not logged in.</div>
 
 <div id="resetBox" class="hidden">
-<h3>Choose a new password</h3>
+<h3>New Password</h3>
 <input id="newPassword" type="password" placeholder="New password">
-<button onclick="savePassword()">SAVE NEW PASSWORD</button>
+<button onclick="savePassword()">SAVE PASSWORD</button>
 </div>
 </div>
 </section>
 
 <section id="payments" class="hidden">
 <div class="panel">
-<h2>Request Movie Access</h2>
+<h2>Payment Request</h2>
 
-<p>First log in. Send payment to Airtel Money <b>0778603979</b>, then enter your transaction reference below.</p>
+<p>Airtel Money: <b>0778603979</b></p>
+<p>K15 per movie | K40 monthly</p>
 
-<label>Movie title</label>
-<input id="movieTitle" placeholder="Movie name">
+<label>Movie Title</label>
+<input id="movieTitle" placeholder="Enter movie name">
 
-<label>Payment option</label>
+<label>Payment Option</label>
 <select id="amount">
-<option value="15">K15 - One movie</option>
-<option value="40">K40 - 30 days</option>
+<option value="15">K15 - One Movie</option>
+<option value="40">K40 - 30 Days</option>
 </select>
 
-<label>Airtel Money transaction reference</label>
-<input id="paymentRef" placeholder="Transaction reference">
+<label>Airtel Money Transaction Reference</label>
+<input id="paymentRef" placeholder="Enter transaction reference">
 
 <button onclick="sendPayment()">SUBMIT PAYMENT REQUEST</button>
 
 <div id="paymentMsg" class="status"></div>
+
+<p class="small">Your payment request remains pending until the administrator verifies payment.</p>
 </div>
 </section>
 
 <section id="admin" class="hidden">
 <div class="panel">
 <h2>Administrator Dashboard</h2>
-<p class="small">Log in with the administrator account before opening this page.</p>
 
 <button onclick="loadAdmin()">CHECK ADMIN ACCESS</button>
 
-<div id="adminMsg" class="status">Administrator access has not been checked.</div>
+<div id="adminMsg" class="status"></div>
 <div id="requests"></div>
 </div>
 </section>
@@ -146,42 +156,40 @@ footer{text-align:center;color:#999;padding:25px}
 </footer>
 
 <script>
-const SUPABASE_URL = "https://baqdstusvqljjowibjby.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_OSvzQ6yRBj9VTBi2Sp909A_m_OQUAPY";
+const SUPABASE_URL="https://baqdstusvqljjowibjby.supabase.co";
 
-const db = window.supabase.createClient(
+const SUPABASE_ANON_KEY="sb_publishable_OSvzQ6yRBj9VTBi2Sp909A_m_OQUAPY";
+
+const db=window.supabase.createClient(
 SUPABASE_URL,
 SUPABASE_ANON_KEY
 );
 
-let currentUser = null;
+let currentUser=null;
 
 function show(id){
 ["home","account","payments","admin"].forEach(x=>{
 document.getElementById(x).classList.toggle("hidden",x!==id);
 });
+window.scrollTo(0,0);
 }
 
 function msg(id,text){
 document.getElementById(id).textContent=text;
 }
 
-async function refreshUser(){
-const {data,error}=await db.auth.getUser();
-currentUser=data?.user||null;
-msg("accountMsg",error?error.message:(currentUser?"Logged in as "+currentUser.email:"You are not logged in."));
-}
-
 async function register(){
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
 
-if(!email||!password)
-return msg("accountMsg","Enter your email and password.");
+if(!email||!password){
+return msg("accountMsg","Enter email and password.");
+}
 
 const {error}=await db.auth.signUp({email,password});
 
-msg("accountMsg",error?error.message:"Account created. Check your email if confirmation is required, then log in.");
+msg("accountMsg",error?error.message:
+"Account created. Check your email if confirmation is required.");
 }
 
 async function login(){
@@ -211,78 +219,86 @@ const {error}=await db.auth.resetPasswordForEmail(email,{
 redirectTo:location.origin+location.pathname
 });
 
-msg("accountMsg",error?error.message:"If the email is registered, a password-reset link has been sent. Check inbox and spam.");
+msg("accountMsg",error?error.message:
+"Password reset email sent if the account exists. Check your inbox and spam.");
 }
 
 async function savePassword(){
 const password=document.getElementById("newPassword").value;
 
-if(password.length<6)
-return msg("accountMsg","Use at least 6 characters.");
+if(password.length<6){
+return msg("accountMsg","Password must be at least 6 characters.");
+}
 
 const {error}=await db.auth.updateUser({password});
 
-msg("accountMsg",error?error.message:"Password updated. You can now log in.");
-
-if(!error)
-document.getElementById("resetBox").classList.add("hidden");
+msg("accountMsg",error?error.message:"Password updated successfully.");
 }
 
 async function sendPayment(){
 const {data}=await db.auth.getUser();
 currentUser=data?.user||null;
 
-if(!currentUser)
+if(!currentUser){
 return msg("paymentMsg","Please log in first.");
+}
 
 const movie_title=document.getElementById("movieTitle").value.trim();
 const payment_reference=document.getElementById("paymentRef").value.trim();
 const amount=Number(document.getElementById("amount").value);
 
-if(!movie_title||!payment_reference)
-return msg("paymentMsg","Enter the movie title and transaction reference.");
+if(!movie_title||!payment_reference){
+return msg("paymentMsg","Enter movie title and transaction reference.");
+}
 
 const {error}=await db.from("payment_requests").insert({
 user_id:currentUser.id,
-movie_title,
-amount,
+movie_title:movie_title,
+amount:amount,
 payment_method:"Airtel Money",
-payment_reference,
+payment_reference:payment_reference,
 payment_status:"pending"
 });
 
-msg("paymentMsg",error?("Could not submit: "+error.message):"Request submitted as PENDING. The administrator must verify your payment.");
+msg("paymentMsg",error?
+"Submission failed: "+error.message:
+"Payment request submitted. Awaiting administrator verification.");
 }
 
 async function loadAdmin(){
 const {data:userData,error:userError}=await db.auth.getUser();
+
 currentUser=userData?.user||null;
 
-if(userError||!currentUser)
-return msg("adminMsg","Please log in with your administrator account first.");
+if(userError||!currentUser){
+return msg("adminMsg","Please log in first.");
+}
 
 const {data:admin,error}=await db.from("admin_users")
 .select("user_id")
 .eq("user_id",currentUser.id)
 .maybeSingle();
 
-if(error)
-return msg("adminMsg","Could not check administrator list: "+error.message);
+if(error){
+return msg("adminMsg",error.message);
+}
 
-if(!admin)
-return msg("adminMsg","Your account is not listed as an administrator. Check the user_id in admin_users.");
+if(!admin){
+return msg("adminMsg","Your account is not listed as an administrator.");
+}
 
-msg("adminMsg","Administrator access confirmed for "+currentUser.email+".");
+msg("adminMsg","Administrator access confirmed.");
 
 const {data:rows,error:rowsError}=await db.from("payment_requests")
 .select("*")
 .order("created_at",{ascending:false});
 
-if(rowsError)
-return document.getElementById("requests").textContent="Could not load payment requests: "+rowsError.message;
+if(rowsError){
+return document.getElementById("requests").textContent=rowsError.message;
+}
 
 const box=document.getElementById("requests");
-box.innerHTML="<h3>Payment requests</h3>";
+box.innerHTML="<h3>Payment Requests</h3>";
 
 if(!rows||!rows.length){
 box.textContent="No payment requests yet.";
@@ -294,38 +310,34 @@ const card=document.createElement("div");
 card.className="panel";
 
 const info=document.createElement("p");
-info.textContent=(r.movie_title||"Movie")+" | K"+r.amount+" | "+(r.payment_status||"pending")+" | Ref: "+(r.payment_reference||"none")+" | User: "+(r.user_id||"");
+info.textContent=(r.movie_title||"Movie")+" | K"+r.amount+
+" | "+r.payment_status+" | Reference: "+r.payment_reference;
+
 card.appendChild(info);
 
-const note=document.createElement("input");
-note.placeholder="Admin note (optional)";
-note.value=r.admin_note||"";
-card.appendChild(note);
-
 const approve=document.createElement("button");
-approve.textContent="MARK APPROVED";
-approve.onclick=()=>updateRequest(r.id,"approved",note.value);
+approve.textContent="APPROVE";
+approve.onclick=()=>updateRequest(r.id,"approved");
 card.appendChild(approve);
 
 const reject=document.createElement("button");
 reject.textContent="REJECT";
-reject.className="secondary";
-reject.onclick=()=>updateRequest(r.id,"rejected",note.value);
+reject.onclick=()=>updateRequest(r.id,"rejected");
 card.appendChild(reject);
 
 box.appendChild(card);
 });
 }
 
-async function updateRequest(id,status,note){
+async function updateRequest(id,status){
 const {error}=await db.from("payment_requests")
-.update({payment_status:status,admin_note:note})
+.update({payment_status:status})
 .eq("id",id);
 
 if(error){
-alert("Update failed: "+error.message);
+alert(error.message);
 }else{
-alert("Request marked "+status+". Verify payment yourself and contact the customer manually.");
+alert("Request updated. Verify the Airtel Money payment yourself and contact the customer.");
 loadAdmin();
 }
 }
@@ -338,11 +350,6 @@ document.getElementById("resetBox").classList.remove("hidden");
 }
 });
 
-refreshUser();
-
-if(location.hash.includes("type=recovery")){
-document.getElementById("resetBox").classList.remove("hidden");
-}
 </script>
 
 </body>
