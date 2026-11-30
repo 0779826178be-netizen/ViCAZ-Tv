@@ -14,7 +14,7 @@ header{background:#151515;border-bottom:2px solid #c99b32;padding:14px;text-alig
 header img{width:min(220px,70%);max-height:100px;object-fit:contain}
 h1,h2{color:#e5b94e}
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
-button,.btn{background:#c99b32;color:#111;border:0;border-radius:7px;padding:11px 15px;font-weight:bold;cursor:pointer}
+button,.btn{background:#c99b32;color:#111;border:0;border-radius:7px;padding:11px 15px;font-weight:bold;cursor:pointer;margin:4px}
 button.secondary{background:#333;color:#fff}
 main{max-width:950px;margin:auto;padding:14px}
 .panel,.movie{background:#171717;border:1px solid #333;border-radius:10px;padding:15px;margin:14px 0}
@@ -27,36 +27,18 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
 .status{padding:10px;background:#242424;border-radius:7px;margin:10px 0;white-space:pre-wrap}
 a{color:#e5b94e}
 footer{text-align:center;color:#999;padding:25px}
-
-.poster-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-gap:15px;
-}
-.poster-card{
-background:#171717;
-padding:10px;
-border-radius:10px;
-border:1px solid #333;
-text-align:center;
-}
-.poster-card img{
-width:100%;
-height:230px;
-object-fit:cover;
-border-radius:7px;
-}
-.poster-card h3{
-font-size:15px;
-color:#e5b94e;
-}
+.poster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.poster-card{background:#171717;padding:10px;border-radius:10px;border:1px solid #333;text-align:center}
+.poster-card img{width:100%;height:230px;object-fit:cover;border-radius:7px}
+.poster-card h3{font-size:15px;color:#e5b94e}
 </style>
 </head>
 
 <body>
 
 <header>
-<img src="a_bold_glossy_cinematic_logo_banner_on_a_dark_bl.png" alt="VICAZ TV logo" onerror="this.style.display='none'">
+<img src="a_bold_glossy_cinematic_logo_banner_on_a_dark_bl.png"
+alt="VICAZ TV logo" onerror="this.style.display='none'">
 <h1>VICAZ TV</h1>
 <p>Creating Stories, Inspiring Generation</p>
 </header>
@@ -208,8 +190,7 @@ color:#e5b94e;
 <script>
 
 const SUPABASE_URL = "https://baqdstusvqljjowibjby.supabase.co";
-
-const SUPABASE_ANON_KEY = "sb_publishable_OSvzQ6yRBj9VTBi2Sp909A_m_OQUAPY";
+const SUPABASE_ANON_KEY = "sb_publishable_OSvzQ6YRBj9VTBi2Sp909A_m_OQUAPY";
 
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
@@ -350,9 +331,7 @@ const card=document.createElement("div");
 card.className="panel";
 
 const info=document.createElement("p");
-
 info.textContent=(r.movie_title||"Movie")+" | K"+r.amount+" | "+(r.payment_status||"pending")+" | Ref: "+(r.payment_reference||"none")+" | User: "+(r.user_id||"");
-
 card.appendChild(info);
 
 const note=document.createElement("input");
@@ -360,16 +339,20 @@ note.placeholder="Admin note (optional)";
 note.value=r.admin_note||"";
 card.appendChild(note);
 
+if(r.payment_status==="pending"){
+
 const approve=document.createElement("button");
 approve.textContent="MARK APPROVED";
-approve.onclick=()=>updateRequest(r.id,"approved",note.value);
+approve.onclick=()=>updateRequest(r,note.value);
 card.appendChild(approve);
 
 const reject=document.createElement("button");
 reject.textContent="REJECT";
 reject.className="secondary";
-reject.onclick=()=>updateRequest(r.id,"rejected",note.value);
+reject.onclick=()=>rejectRequest(r.id,note.value);
 card.appendChild(reject);
+
+}
 
 box.appendChild(card);
 
@@ -377,17 +360,72 @@ box.appendChild(card);
 
 }
 
-async function updateRequest(id,status,note){
+/* APPROVE K15 PAYMENT AND GRANT MOVIE ACCESS */
+
+async function updateRequest(request,note){
+
+if(Number(request.amount)!==15){
+alert("This approval button currently supports K15 individual movie payments only. K40 monthly subscription access is not yet connected.");
+return;
+}
+
+if(!confirm("Have you verified this Airtel Money payment? Approve access to "+request.movie_title+"?")){
+return;
+}
+
+/* Give the customer access to the movie */
+
+const {error:accessError}=await db.from("movie_access").upsert({
+user_id:request.user_id,
+movie_title:request.movie_title
+},{
+onConflict:"user_id,movie_title"
+});
+
+if(accessError){
+alert("Movie access could not be granted: "+accessError.message);
+return;
+}
+
+/* Mark payment as approved */
+
+const {error:updateError}=await db.from("payment_requests")
+.update({
+payment_status:"approved",
+admin_note:note
+})
+.eq("id",request.id);
+
+if(updateError){
+alert("Movie access was added, but payment status could not be updated: "+updateError.message);
+return;
+}
+
+alert("Payment approved. Movie access granted to the customer.");
+loadAdmin();
+
+}
+
+/* REJECT PAYMENT REQUEST */
+
+async function rejectRequest(id,note){
+
+if(!confirm("Are you sure you want to reject this payment request?"))return;
 
 const {error}=await db.from("payment_requests")
-.update({payment_status:status,admin_note:note})
+.update({
+payment_status:"rejected",
+admin_note:note
+})
 .eq("id",id);
 
-if(error)alert("Update failed: "+error.message);
-else{
-alert("Request marked "+status+". Verify payment before approval and contact the customer manually.");
-loadAdmin();
+if(error){
+alert("Rejection failed: "+error.message);
+return;
 }
+
+alert("Payment request rejected.");
+loadAdmin();
 
 }
 
